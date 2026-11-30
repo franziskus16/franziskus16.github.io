@@ -136,6 +136,29 @@ export const caseStudies: CaseStudy[] = [
           "Keep a log of the letters and postcards you send, with the date and time and an estimate of when they should arrive.",
           "Use it in Catalan, Spanish, Portuguese, French, Italian or English: it follows the language of your phone or browser.",
         ],
+        images: [
+          {
+            src: `${postalImages}/nearest.webp`,
+            alt: "Map of Barcelona streets in riso blue and yellow, with a list of the nearest postboxes, their distance and next collection time",
+            width: 792,
+            height: 1718,
+            caption: "The nearest postboxes, with distance and next collection.",
+          },
+          {
+            src: `${postalImages}/postbox.webp`,
+            alt: "A selected postbox on the map, with options to go on foot or by bike and a Take me there button",
+            width: 794,
+            height: 1718,
+            caption: "Choose a postbox and how to get there.",
+          },
+          {
+            src: `${postalImages}/navigation.webp`,
+            alt: "3D navigation view with a red arrow on the street, the next turn at the top and an airmail envelope addressed to someone special",
+            width: 786,
+            height: 1708,
+            caption: "Navigation, with the envelope you are about to post.",
+          },
+        ],
       },
       {
         heading: "Open data that updates itself",

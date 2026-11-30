@@ -60,7 +60,10 @@ const others = computed(() => caseStudies.filter((item) => item.slug !== props.s
             <ul v-if="section.points" class="points">
               <li v-for="point in section.points" :key="point">{{ point }}</li>
             </ul>
-            <div v-if="section.images" class="gallery" :class="{ 'gallery--single': section.images.length === 1 }">
+            <div v-if="section.images" class="gallery" :class="{
+                'gallery--single': section.images.length === 1,
+                'gallery--phones': section.images.length > 1 && section.images.every((image) => image.height > image.width),
+              }">
               <figure v-for="image in section.images" :key="image.src" :class="{ 'gallery__item--tall': image.height > image.width }">
                 <img :src="image.src" :alt="image.alt" :width="image.width" :height="image.height" loading="lazy" />
                 <figcaption v-if="image.caption">{{ image.caption }}</figcaption>
@@ -216,6 +219,10 @@ h1 {
 
 .gallery--single {
   grid-template-columns: minmax(0, 260px);
+}
+
+.gallery--phones {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .gallery figure {
