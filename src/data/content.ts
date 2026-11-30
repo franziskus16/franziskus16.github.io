@@ -86,7 +86,7 @@ export const caseStudies: CaseStudy[] = [
     title: "A design system, built with AI agents",
     tagline: "Turning years of production SCSS and an existing Figma file into one design system, with Claude Code doing the reading and the legwork.",
     summary:
-      "In-house work at a leading online aesthetics platform: how I used Claude Code, with frontend and backend agents, a Playwright MCP for testing and the Atlassian MCP for tickets, to build a design system out of the code we already had.",
+      "In-house work at a leading online aesthetics platform: how I used Claude Code, with frontend and backend agents, a Playwright MCP for testing and the Atlassian MCP for tickets, to unify components, styles and design. Work estimated at more than 200 hours took 15.",
     role: "Senior front-end developer",
     kind: "In-house product work",
     tags: ["Claude Code", "AI agents", "MCP", "Playwright", "Figma", "SCSS", "Vue.js"],
@@ -129,6 +129,19 @@ export const caseStudies: CaseStudy[] = [
         heading: "Part of how the team works",
         paragraphs: [
           "Through the Atlassian MCP, Claude could read our Jira tickets and sprints. The design system work was planned and tracked like any other task, and the agent always had the context of what we were building and why.",
+        ],
+      },
+      {
+        heading: "The result",
+        paragraphs: [
+          "Components, styles and design are now unified across the projects: one set of components and one visual language, matching both Figma and production.",
+          "Work estimated at more than 200 hours of manual auditing, refactoring and testing was done in about 15 hours, without pausing the product roadmap.",
+        ],
+        points: [
+          "200+ hours of estimated work done in about 15.",
+          "Unified components shared across the front-end projects.",
+          "One set of styles instead of years of duplicated SCSS.",
+          "Design and code back in sync with the Figma file.",
         ],
       },
       {
