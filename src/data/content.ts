@@ -82,6 +82,65 @@ const postalImages = "/case-studies/postal";
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "design-system-with-ai",
+    title: "A design system, built with AI agents",
+    tagline: "Turning years of production SCSS and an existing Figma file into one design system, with Claude Code doing the reading and the legwork.",
+    summary:
+      "In-house work at a leading online aesthetics platform: how I used Claude Code, with frontend and backend agents, a Playwright MCP for testing and the Atlassian MCP for tickets, to build a design system out of the code we already had.",
+    role: "Senior front-end developer",
+    kind: "In-house product work",
+    tags: ["Claude Code", "AI agents", "MCP", "Playwright", "Figma", "SCSS", "Vue.js"],
+    cover: {
+      src: "/case-studies/design-system/workflow.svg",
+      alt: "Diagram: the Figma file and the monorepo's SCSS go into Claude Code, with frontend and backend agents and Jira tickets via the Atlassian MCP; the result is design tokens and components, tested in a browser through the Playwright MCP, with feedback going back to Claude; I set the direction and review every change",
+      width: 1200,
+      height: 680,
+      background: "#111111",
+    },
+    sections: [
+      {
+        heading: "The starting point",
+        paragraphs: [
+          "A mature product rarely starts with a clean design system. Ours had a Figma file the team designed from, and a monorepo with several front-end projects, each with years of its own SCSS. The decisions about colour, type and spacing lived in many places at once, and the design and the code had slowly drifted apart.",
+          "The goal was one design system that matched both the designs and what was really in production, built without a rewrite and without stopping the product work around it.",
+        ],
+      },
+      {
+        heading: "Giving the AI the whole picture",
+        paragraphs: [
+          "Instead of auditing the styles by hand, I gave Claude Code the entire monorepo and asked it to go through the SCSS of every project: which values were really used, where the same thing was defined in different ways, and how all of that compared with the Figma file.",
+          "Reading that much code is exactly what an AI does well, and exactly what takes a person weeks. It meant the design system started from evidence, the real values in the code next to the intended ones in Figma, and I could spend my time on the decisions instead of the search.",
+        ],
+      },
+      {
+        heading: "Agents that already knew the codebase",
+        paragraphs: [
+          "Claude wasn't starting from zero. It already had agents set up for our frontend and our backend, each with the conventions and structure of the codebase, so what it produced followed the way the team already builds instead of a generic idea of a design system.",
+          "My role was to set the direction, make the design calls where the code and Figma disagreed, and review every change before it went in.",
+        ],
+      },
+      {
+        heading: "Checked in a real browser",
+        paragraphs: [
+          "AI-generated code is only useful if you can trust it. With the Playwright MCP, Claude could open the pages in a real browser, check that the components rendered and behaved as intended, and fix what didn't before I reviewed it. Testing became part of the loop rather than a step at the end.",
+        ],
+      },
+      {
+        heading: "Part of how the team works",
+        paragraphs: [
+          "Through the Atlassian MCP, Claude could read our Jira tickets and sprints. The design system work was planned and tracked like any other task, and the agent always had the context of what we were building and why.",
+        ],
+      },
+      {
+        heading: "What I took from it",
+        paragraphs: [
+          "The quality of what an AI builds depends on the context you give it. Here that meant pointing it at the real sources of truth, the code and the designs, giving it agents that knew our conventions, and keeping checks in the loop so that speed never came at the cost of quality.",
+          "The AI took care of the reading, comparing and building. The judgement about what the system should be stayed with me.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "postal",
     title: "POSTAL",
     tagline: "The map of postboxes: find the nearest one, see when it is collected and walk there, on the web today and in the app stores next.",

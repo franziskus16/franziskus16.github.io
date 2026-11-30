@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="t d">
+  <title id="t">How the design system was built with Claude</title>
+  <desc id="d">The existing Figma file and the SCSS of the whole monorepo go into Claude Code, which works with frontend and backend agents, reads Jira tickets and sprints through the Atlassian MCP, and produces design tokens and components. The Playwright MCP tests them in a real browser and feeds the results back. I set the direction and review every change.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#c9c9c2"/>
+    </marker>
+    <marker id="y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#f5ea1a"/>
+    </marker>
+    <style>
+      text { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; fill: #f2f2ee; }
+      .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; }
+      .label { font-size: 13px; fill: #f5ea1a; letter-spacing: 0.04em; }
+      .title { font-size: 24px; font-weight: 800; }
+      .body { font-size: 16px; fill: #c9c9c2; }
+      .box { fill: #1a1a18; stroke: #3a3a36; stroke-width: 1.5; }
+      .chip { fill: #23231f; stroke: #3a3a36; stroke-width: 1.5; }
+      .line { stroke: #c9c9c2; stroke-width: 2; fill: none; }
+      .loop { stroke: #f5ea1a; stroke-width: 2; fill: none; stroke-dasharray: 7 6; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="680" fill="#111111"/>
+
+  <!-- Me: direction and review -->
+  <rect x="430" y="28" width="340" height="64" class="chip"/>
+  <text x="600" y="56" text-anchor="middle" class="label mono">ME</text>
+  <text x="600" y="79" text-anchor="middle" class="body">Direction, design decisions, review</text>
+  <path d="M600 92 V150" class="line" marker-end="url(#a)"/>
+
+  <!-- Sources -->
+  <text x="40" y="150" class="label mono">SOURCES OF TRUTH</text>
+  <rect x="40" y="166" width="300" height="118" class="box"/>
+  <text x="64" y="208" class="title">Figma file</text>
+  <text x="64" y="236" class="body">The designs the team</text>
+  <text x="64" y="258" class="body">already worked from</text>
+
+  <rect x="40" y="304" width="300" height="118" class="box"/>
+  <text x="64" y="346" class="title">The monorepo</text>
+  <text x="64" y="374" class="body">Every project's SCSS:</text>
+  <text x="64" y="396" class="body">what really ships</text>
+
+  <path d="M340 225 C 380 225, 380 290, 418 290" class="line" marker-end="url(#a)"/>
+  <path d="M340 363 C 380 363, 380 320, 418 320" class="line" marker-end="url(#a)"/>
+
+  <!-- Claude Code -->
+  <rect x="420" y="160" width="360" height="290" class="box" stroke="#f5ea1a" style="stroke:#f5ea1a"/>
+  <text x="600" y="204" text-anchor="middle" class="title">Claude Code</text>
+  <text x="600" y="230" text-anchor="middle" class="body">Reads, compares, proposes, builds</text>
+  <rect x="448" y="256" width="304" height="52" class="chip"/>
+  <text x="600" y="288" text-anchor="middle" class="body" style="fill:#f2f2ee">Frontend agent</text>
+  <rect x="448" y="320" width="304" height="52" class="chip"/>
+  <text x="600" y="352" text-anchor="middle" class="body" style="fill:#f2f2ee">Backend agent</text>
+  <text x="600" y="420" text-anchor="middle" class="body">Each with the team's conventions</text>
+
+  <!-- Output -->
+  <path d="M780 305 H858" class="line" marker-end="url(#a)"/>
+  <text x="860" y="150" class="label mono">RESULT</text>
+  <rect x="860" y="166" width="300" height="256" class="box"/>
+  <text x="884" y="208" class="title">Design system</text>
+  <rect x="884" y="232" width="252" height="76" class="chip"/>
+  <text x="904" y="264" class="body" style="fill:#f2f2ee;font-weight:700">Tokens</text>
+  <text x="904" y="290" class="body">Colour, type, spacing</text>
+  <rect x="884" y="322" width="252" height="76" class="chip"/>
+  <text x="904" y="354" class="body" style="fill:#f2f2ee;font-weight:700">Components</text>
+  <text x="904" y="380" class="body">Matching Figma and code</text>
+
+  <!-- Playwright loop -->
+  <rect x="860" y="500" width="300" height="118" class="box"/>
+  <text x="884" y="530" class="label mono">PLAYWRIGHT MCP</text>
+  <text x="884" y="562" class="title">Tested in a browser</text>
+  <text x="884" y="590" class="body">Real pages, real behaviour</text>
+  <path d="M1010 422 V496" class="loop" marker-end="url(#y)"/>
+  <path d="M860 560 H640 V454" class="loop" marker-end="url(#y)"/>
+  <text x="750" y="548" text-anchor="middle" class="body" style="fill:#f5ea1a;font-size:14px">feedback</text>
+
+  <!-- Atlassian -->
+  <rect x="40" y="500" width="300" height="118" class="box"/>
+  <text x="64" y="530" class="label mono">ATLASSIAN MCP</text>
+  <text x="64" y="562" class="title">Tickets and sprints</text>
+  <text x="64" y="590" class="body">Work planned in Jira</text>
+  <path d="M340 560 H560 V454" class="line" marker-end="url(#a)"/>
+</svg>
