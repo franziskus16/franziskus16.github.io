@@ -31,6 +31,8 @@ export interface CaseStudyImage {
   width: number;
   height: number;
   caption?: string;
+  /** Show the whole image on this background instead of cropping it to fill the card. */
+  background?: string;
 }
 
 export interface CaseStudySection {
@@ -76,8 +78,101 @@ export const highlights = [
 ];
 
 const petImages = "/case-studies/pet-meal-planner";
+const postalImages = "/case-studies/postal";
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "postal",
+    title: "POSTAL",
+    tagline: "The map of postboxes: find the nearest one, see when it is collected and walk there, on the web today and in the app stores next.",
+    summary:
+      "My own product, from the idea to a live web app in four countries: a risograph-style map of more than 65,000 postboxes, with routes on foot or by bike, collection times and where to buy stamps, packaged for Android and iOS.",
+    role: "Idea, design and development",
+    kind: "Own product · in progress",
+    tags: ["Vue 3", "TypeScript", "MapLibre GL", "OpenStreetMap", "Capacitor", "GitHub Actions"],
+    cover: {
+      src: `${postalImages}/cover.webp`,
+      alt: "POSTAL logo, a postage stamp with a P, next to the tagline: the map of postboxes",
+      width: 1200,
+      height: 630,
+      background: "#f6f1e5",
+    },
+    code: "https://github.com/franziskus16/postal",
+    demo: "https://francescgimenez.com/postal/",
+    sections: [
+      {
+        heading: "The idea",
+        paragraphs: [
+          "Sending a postcard should be the easy part. Yet when you are in a new neighbourhood, or travelling, finding a postbox, knowing whether it has already been collected today and finding somewhere that sells stamps is surprisingly hard. Map apps rarely show postboxes, and when they do they tell you nothing about them.",
+          "POSTAL does one thing: it shows you the postboxes around you, tells you when each one is collected and takes you to the one you choose. I started with Spain, then added Portugal, France and Italy.",
+        ],
+      },
+      {
+        heading: "A visual identity of its own",
+        paragraphs: [
+          "I didn't want another grey map with pins. The whole app is styled like a risograph print, the way posters and zines used to be printed: a warm paper background, a blue ink for streets and text, and a second ink for everything to do with post.",
+          "That second ink comes from each country's postboxes. Spain is Correos yellow, Portugal CTT red, France La Poste yellow with its blue, and Italy the red of its cassette postali. The theme changes on its own as you move across a border. Airmail stripes, a postmark with the country name and a stamp-shaped icon complete the language.",
+        ],
+        images: [
+          {
+            src: `${postalImages}/icon.webp`,
+            alt: "POSTAL app icon: a blue postage stamp with a yellow P and a red postmark",
+            width: 512,
+            height: 512,
+            caption: "The app icon: a riso-printed stamp with the P of POSTAL.",
+          },
+        ],
+      },
+      {
+        heading: "What you can do with it",
+        paragraphs: [
+          "Everything is built around one question: where can I post this, right now?",
+        ],
+        points: [
+          "See the postboxes around you and jump to the nearest one.",
+          "Check the collection times of each box and whether it will still be collected today.",
+          "Get a route on foot or by bike, with an arrow that follows the street as you walk and turn-by-turn instructions.",
+          "Find where to buy stamps: tobacconists, post offices and stamp machines, with their opening hours.",
+          "Keep a log of the letters and postcards you send, with the date and time and an estimate of when they should arrive.",
+          "Use it in Catalan, Spanish, Portuguese, French, Italian or English: it follows the language of your phone or browser.",
+        ],
+      },
+      {
+        heading: "Open data that updates itself",
+        paragraphs: [
+          "The postboxes come from OpenStreetMap, the map that volunteers keep up to date. Every Monday a GitHub Action downloads the latest data for each country, keeps only what the app needs (operator, reference, collection times) and commits the result. Nobody has to do anything for the map to stay current.",
+          "To keep the app fast on a phone, each country is split into small tiles of about 25 km, so the app only downloads the area you are looking at instead of the whole country, the same way a map app loads map tiles.",
+        ],
+      },
+      {
+        heading: "Built to be found",
+        paragraphs: [
+          "Most people who need a postbox search for one. So the build also generates static pages for search engines from the real data: a home page in each language and a page per city with its number of postboxes, collection times, where to buy stamps and common questions, each with a link that opens the map right there. A sitemap and share image are generated too.",
+        ],
+      },
+      {
+        heading: "From web app to app stores",
+        paragraphs: [
+          "POSTAL is a Vue 3 and TypeScript app with MapLibre GL, and the same code is packaged as native Android and iOS apps with Capacitor. On a phone it uses the native GPS, asks for location with a message translated into every language, and has its own icons and splash screens generated from the riso stamp.",
+          "The native apps download the latest postbox data from the website, so they get the weekly update without a new release, and fall back to the data they ship with when there is no connection. Location never leaves the device, and the privacy policy the stores require already says so.",
+          "The next step is publishing it: a closed test on Google Play followed by the public release, and then the App Store.",
+        ],
+      },
+      {
+        heading: "What comes next",
+        paragraphs: [
+          "Beyond the app stores, these are the next things on the list:",
+        ],
+        points: [
+          "Its own domain, separate from my portfolio.",
+          "Working fully offline as an installable web app.",
+          "Filtering by postal operator and by boxes that are still collected today.",
+          "Letting people add or correct postboxes directly in OpenStreetMap from the app.",
+          "More countries, each with its own postbox colour.",
+        ],
+      },
+    ],
+  },
   {
     slug: "pet-meal-planner",
     title: "Pet Meal Planner",

@@ -9,7 +9,14 @@ import { caseStudies } from "../data/content";
     <ul class="list">
       <li v-for="study in caseStudies" :key="study.slug">
         <article class="study" :aria-labelledby="`study-${study.slug}`">
-          <a :href="`/work/${study.slug}/`" class="study__media" tabindex="-1" aria-hidden="true">
+          <a
+            :href="`/work/${study.slug}/`"
+            class="study__media"
+            :class="{ 'study__media--contain': study.cover.background }"
+            :style="study.cover.background ? { background: study.cover.background } : undefined"
+            tabindex="-1"
+            aria-hidden="true"
+          >
             <img
               :src="study.cover.src"
               :alt="study.cover.alt"
@@ -71,6 +78,16 @@ import { caseStudies } from "../data/content";
   height: 100%;
   object-fit: cover;
   object-position: top left;
+}
+
+.study__media--contain {
+  display: flex;
+  align-items: center;
+}
+
+.study__media--contain img {
+  height: auto;
+  object-fit: contain;
 }
 
 .study__body {
