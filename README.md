@@ -20,14 +20,24 @@ All the text lives in [`src/data/content.ts`](src/data/content.ts), typed, so up
 
 ```
 src/
-├── components/   # SiteHeader, HeroSection, ProjectCard, ProjectsSection, ExperienceSection…
-├── data/         # content.ts: profile, projects, experience, skills
-├── App.vue
-└── style.css     # design tokens and base styles
+├── components/     # SiteHeader, HeroSection, CaseStudiesSection, ProjectCard, ProjectsSection…
+├── data/           # content.ts: profile, case studies, projects, experience, skills
+├── App.vue         # home page
+├── CaseStudyPage.vue
+└── style.css       # design tokens and base styles
+work/
+└── <slug>/index.html   # one page per case study, served at /work/<slug>/
 public/
-├── projects/     # project screenshots
+├── case-studies/   # case study images
+├── projects/       # project screenshots
 └── Francesc_Gimenez_CV.pdf
 ```
+
+### Adding a case study
+
+1. Add an entry to `caseStudies` in `src/data/content.ts`.
+2. Put its images in `public/case-studies/<slug>/`.
+3. Copy `work/pet-meal-planner/index.html` to `work/<slug>/index.html` and change the title, meta tags and `data-slug`. Vite picks up every folder in `work/` automatically.
 
 ## Running it
 

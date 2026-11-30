@@ -25,6 +25,37 @@ export interface SkillGroup {
   items: string;
 }
 
+export interface CaseStudyImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
+export interface CaseStudySection {
+  heading: string;
+  paragraphs: string[];
+  points?: string[];
+  images?: CaseStudyImage[];
+}
+
+export interface CaseStudy {
+  slug: string;
+  title: string;
+  /** One line under the title: what the project is. */
+  tagline: string;
+  /** Two or three sentences for the card on the home page. */
+  summary: string;
+  role: string;
+  kind: string;
+  tags: string[];
+  cover: CaseStudyImage;
+  code?: string;
+  demo?: string;
+  sections: CaseStudySection[];
+}
+
 export const profile = {
   name: "Francesc Gimenez Gil",
   shortName: "Francesc Gimenez",
@@ -35,13 +66,104 @@ export const profile = {
   github: "https://github.com/franziskus16",
   cv: "Francesc_Gimenez_CV.pdf",
   intro:
-    "I take web products from Figma to production, building fast, accessible interfaces with Vue.js and TypeScript, and measuring what they do for the business.",
+    "I design interfaces in Figma and build them in code with Vue.js, React and TypeScript, using AI to move quickly between the two and measuring what they do for the business.",
 };
 
 export const highlights = [
   { value: "+20%", label: "Core Web Vitals and search rankings in the last year", accent: true },
   { value: "10+ yrs", label: "designing and building for the web" },
   { value: "Vue · React · Angular", label: "all three with TypeScript, tests and live demos" },
+];
+
+const petImages = "/case-studies/pet-meal-planner";
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: "pet-meal-planner",
+    title: "Pet Meal Planner",
+    tagline: "A sign-up questionnaire designed to be measured: an eight-step form with a built-in A/B test.",
+    summary:
+      "How I designed and built a multi-step onboarding form so a growth team could test whether a shorter form converts better, without giving up accessibility or clean architecture.",
+    role: "Design and front-end, end to end",
+    kind: "Personal project",
+    tags: ["Nuxt 4", "Vue 3", "TypeScript", "Pinia", "Tailwind", "Playwright"],
+    cover: {
+      src: `${petImages}/home.webp`,
+      alt: "Pet Meal Planner home page with a call to start the questionnaire",
+      width: 1280,
+      height: 820,
+    },
+    code: "https://github.com/franziskus16/nuxt-pet-diet-form",
+    demo: "https://franziskus16.github.io/nuxt-pet-diet-form/",
+    sections: [
+      {
+        heading: "The problem",
+        paragraphs: [
+          "Pet food subscriptions live or die by their sign-up questionnaire. Every extra question gives a better meal plan, but it also gives people one more reason to leave before they finish.",
+          "I wanted a form that answers that trade-off with data instead of opinions: the same journey for everyone, except one question that half of the visitors never see.",
+        ],
+      },
+      {
+        heading: "Designing the flow",
+        paragraphs: [
+          "The questionnaire asks one thing per screen: breed, name, age, weight, diet goal, eating style and activity level, then a summary. One question at a time keeps each decision small and works the same on a phone as on a laptop.",
+        ],
+        points: [
+          "Choices are large, tappable cards backed by real radio groups, so they look friendly and still behave like a form for keyboards and screen readers.",
+          "Errors are explained in words next to the field instead of disabling the Continue button, so nobody is left wondering why they can't move on.",
+          "A progress bar and a Back button on every step make the length of the form visible and the path reversible.",
+          "Answers are saved as you go, so a reload or a closed tab doesn't send people back to the start.",
+        ],
+        images: [
+          {
+            src: `${petImages}/step.webp`,
+            alt: "A question step with large choice cards and a progress bar",
+            width: 1280,
+            height: 824,
+            caption: "One question per screen, with choice cards and a visible progress bar.",
+          },
+          {
+            src: `${petImages}/summary-mobile.webp`,
+            alt: "The summary screen on a mobile phone",
+            width: 390,
+            height: 856,
+            caption: "The summary on mobile.",
+          },
+        ],
+      },
+      {
+        heading: "A small, consistent visual language",
+        paragraphs: [
+          "Colours, type and corner radii live in a single design tokens file that Tailwind reads, so every component draws from the same palette: a calm green brand colour on a warm off-white canvas, with one danger colour reserved for errors.",
+          "A handful of base components (button, input, select and choice group) and one shared step frame are reused by every question. Adding a new step means describing the question, not rebuilding the screen.",
+        ],
+      },
+      {
+        heading: "Built to be measured",
+        paragraphs: [
+          "Each browser is assigned to group A or B once and keeps it. Group B skips the activity question. The assignment, every completed step and the final submission are pushed to the dataLayer in the format Google Tag Manager expects, so the events can go to GA4 without touching the code.",
+          "That gives a growth team everything it needs to compare completion rates between the two groups and see exactly where people drop off.",
+        ],
+      },
+      {
+        heading: "Architecture and quality",
+        paragraphs: [
+          "The business rules (which steps each group sees, validation, progress) are plain TypeScript with no framework inside. The breed API, analytics and storage sit behind small interfaces with swappable adapters, following a hexagonal architecture, so each part can be faked in tests or replaced later.",
+        ],
+        points: [
+          "30 unit tests with Vitest cover the step flow per group, validation, the store and the error and retry states of each step.",
+          "Playwright runs the full journey for both groups on desktop and mobile against the production build, with the API mocked.",
+          "Focus moves to each new question, errors are linked to their inputs and announced, and there is a skip link.",
+        ],
+      },
+      {
+        heading: "What I would do next",
+        paragraphs: [
+          "Run the test with real traffic and decide on completion rate, not on gut feeling. Then use the same setup to test the order of the questions, and the wording of the ones where people hesitate the longest.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const projects: Project[] = [
@@ -121,7 +243,8 @@ export const skills: SkillGroup[] = [
   },
   {
     title: "Design",
-    items: "UX/UI, design systems, wireframes and prototypes in Figma, accessibility, branding",
+    items:
+      "UX/UI, design systems and design tokens, component libraries, wireframes and prototypes in Figma, accessibility, branding",
   },
   {
     title: "Grow",
@@ -129,7 +252,8 @@ export const skills: SkillGroup[] = [
   },
   {
     title: "AI",
-    items: "Claude Code, agent-based front-end workflows, AI-assisted product definition",
+    items:
+      "Claude Code, agent-based front-end workflows, prompts and context for generating UI, AI-assisted product definition",
   },
 ];
 

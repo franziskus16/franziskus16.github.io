@@ -5,15 +5,16 @@ import LogoMark from "./LogoMark.vue";
 
 <template>
   <header class="page header">
-    <a href="#top" class="brand">
+    <a href="/" class="brand">
       <LogoMark />
       <span>{{ profile.shortName }}</span>
     </a>
     <nav aria-label="Main" class="nav">
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
-      <a :href="profile.cv" class="button button--primary cv" download><span class="cv__long">Download </span>CV</a>
+      <a href="/#work">Case studies</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#about">About</a>
+      <a :href="`/${profile.cv}`" class="button button--primary cv" download><span class="cv__long">Download </span>CV</a>
     </nav>
   </header>
 </template>
