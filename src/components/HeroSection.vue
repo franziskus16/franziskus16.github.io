@@ -8,8 +8,8 @@ import { highlights, profile } from "../data/content";
     <h1 id="hero-title">Front-end developer <span class="amp">&amp;</span> UX/UI designer.</h1>
     <p class="intro">{{ profile.intro }}</p>
     <div class="actions">
-      <a href="#projects" class="button button--primary">
-        See projects
+      <a href="#work" class="button button--primary">
+        See case studies
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 12h14" /><path d="M13 6l6 6-6 6" />
         </svg>
